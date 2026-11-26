@@ -29,7 +29,7 @@
 <body>
 
 <h1>My Calendar Privacy Policy (개인정보처리방침)</h1>
-<p class="updated">Last updated / 최종 수정일: 2026-10-31</p>
+<p class="updated">Last updated / 최종 수정일: 2026-11-27</p>
 
 <div class="lang-section">
 <h2>1. 개요</h2>
@@ -73,16 +73,25 @@
 저장됩니다. 앱은 자체 서버를 운영하지 않으며, 사용자의 일정 데이터나 개인정보를 외부 서버로 전송하거나 제3자와 공유하지 않습니다.
 </p>
 <p>
-앱은 별도의 회원가입/로그인 기능을 제공하지 않습니다. 다만 아래 4항(크래시 리포팅)과 5항(광고)에 적힌 정보는 해당 서비스 제공자에게 전송됩니다.
+앱은 별도의 회원가입/로그인 기능을 제공하지 않습니다. 다만 아래 4항(크래시 리포팅·사용 통계)과 5항(광고)에 적힌 정보는 해당 서비스 제공자에게 전송됩니다.
 </p>
 
-<h2>4. 크래시 리포팅(진단 데이터)</h2>
+<h2>4. 크래시 리포팅·사용 통계</h2>
 <p>
 앱은 오류 발생 시 원인을 파악하기 위해 <strong>Firebase Crashlytics</strong>(Google)를 사용합니다. 앱이 예기치 않게 종료되면
 발생 시각, 기기 모델/OS 버전, 오류가 발생한 코드 위치(스택 트레이스) 등 <strong>진단 정보</strong>가 자동으로 Google 서버에 전송됩니다.
 </p>
 <p>
 이 진단 정보에는 사용자의 일정 제목·내용·장소 등 캘린더 데이터가 포함되지 않으며, 오직 앱 품질 개선(버그 수정) 목적으로만 사용됩니다.
+</p>
+<p>
+앱을 개선하기 위해 <strong>Google Analytics for Firebase</strong>(Google)로 익명의 사용 통계를 수집합니다. 앱 실행·화면 보기·사용 시간 같은
+사용 기록, 앱 설정값(앱 테마, 화면 모드, 보조 날짜 종류, 공휴일 국가, 주 시작 요일, 홈 화면 위젯 사용 여부, 캘린더 권한 허용 여부),
+앱 인스턴스 ID·광고 ID, 기기 모델/OS 버전, IP 주소로 추정한 대략적인 지역(국가·도시 수준)이 Google 서버로 전송됩니다.
+사용자의 일정 제목·내용·장소·캘린더 계정 등 캘린더 데이터는 전송되지 않으며, 이름·이메일처럼 개인을 직접 식별하는 정보도 수집하지 않습니다.
+유럽경제지역(EEA)·영국·스위스 사용자의 사용 통계는 5항의 동의 선택에 따라 처리됩니다.
+</p>
+<p>
 자세한 처리 방식은 <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase 개인정보처리방침</a>을 참고해 주세요.
 </p>
 
@@ -151,11 +160,11 @@ information the app handles and how.
 <p>
 All calendar data (titles, times, locations, reminders) is stored locally on your device via Android's Calendar
 Provider. The app does not operate its own backend server and does not transmit or share your event data or
-personal information with any third party, except the information described under Crash Reporting and Advertising
+personal information with any third party, except the information described under Crash Reporting and Usage Statistics and Advertising
 below, which is sent to those service providers. The app has no login/account system.
 </p>
 
-<h2>Crash Reporting (Diagnostic Data)</h2>
+<h2>Crash Reporting and Usage Statistics</h2>
 <p>
 The app uses <strong>Firebase Crashlytics</strong> (Google) to diagnose errors. If the app crashes unexpectedly, diagnostic
 information — timestamp, device model/OS version, and the stack trace of where the error occurred — is automatically sent
@@ -163,7 +172,19 @@ to Google's servers.
 </p>
 <p>
 This diagnostic data does not include your calendar content (event titles, descriptions, locations, etc.) and is used
-solely to improve app quality (bug fixes). See
+solely to improve app quality (bug fixes).
+</p>
+<p>
+To improve the app, anonymous usage statistics are collected with <strong>Google Analytics for Firebase</strong> (Google):
+usage activity such as app opens, screen views and time spent; app settings (app theme, display mode, secondary date type,
+holiday countries, first day of the week, whether home screen widgets are used, whether calendar permission is granted);
+the app instance ID and advertising ID; device model/OS version; and approximate region (country/city level) inferred from
+the IP address. Your calendar content (event titles, descriptions, locations, calendar accounts, etc.) is never sent, and no
+information that directly identifies you, such as your name or email, is collected. For users in the EEA, the UK and
+Switzerland, usage statistics are handled according to the consent choice described under Advertising.
+</p>
+<p>
+See
 <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase's Privacy and Security policy</a>
 for details on how this data is handled.
 </p>
