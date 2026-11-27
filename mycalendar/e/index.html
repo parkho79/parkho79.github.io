@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- My Calendar 일정 공유 링크(#v=1&t=…). 일정 내용은 # 뒤라 서버로 오지 않고 이 페이지의 스크립트만 읽는다.
+     형식은 앱의 SharedEventLink.kt와 같다 — 키·시각 형식을 바꾸면 둘 다 고친다.
+     앱이 깔린 Android는 App Links로 이 페이지 대신 앱이 열린다. 여기서는 앱 열기·Google 캘린더·.ics 받기를 보여 준다. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="My Calendar">
+<meta property="og:title" content="My Calendar">
+<meta property="og:description" content="Add this event to your calendar">
+<meta property="og:image" content="https://parkho79.github.io/mycalendar/share/feature.png">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Calendar</title>
+<style>
+  :root { --fg: #1f1f24; --sub: #5b5d6b; --bg: #f6f6fa; --card: #fff; --accent: #1a237e; --line: #e2e2ea; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #e6e6ee; --sub: #a9abb8; --bg: #121318; --card: #1c1d24; --accent: #9fa8ff; --line: #2c2d36; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px 16px; background: var(--bg); color: var(--fg);
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif; }
+  main { max-width: 480px; margin: 0 auto; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+  h1 { font-size: 22px; margin: 0 0 12px; word-break: break-word; }
+  .row { margin: 6px 0; color: var(--sub); white-space: pre-wrap; word-break: break-word; }
+  .buttons { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+  a.btn, button.btn { display: block; width: 100%; padding: 14px 16px; border-radius: 999px; font-size: 16px; text-align: center;
+         text-decoration: none; cursor: pointer; border: 1px solid var(--accent); background: transparent; color: var(--accent); font-family: inherit; }
+  a.btn.primary { background: var(--accent); color: var(--card); }
+  .note { margin-top: 20px; font-size: 13px; color: var(--sub); text-align: center; }
+  .note a { color: var(--accent); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="card" id="event" hidden>
+    <h1 id="title"></h1>
+    <div class="row" id="time"></div>
+    <div class="row" id="location"></div>
+    <div class="row" id="description"></div>
+    <div class="buttons">
+      <a class="btn primary" id="open-app" hidden></a>
+      <a class="btn" id="google" target="_blank" rel="noopener"></a>
+      <button class="btn" id="ics" type="button"></button>
+    </div>
+  </div>
+  <div class="card" id="invalid" hidden>
+    <h1 id="invalid-title"></h1>
+  </div>
+  <p class="note"><a href="https://parkho79.github.io/mycalendar/" id="about"></a></p>
+</main>
+<script>
+// 같은 탭에서 다른 일정 링크를 열면 # 뒤만 바뀌어 페이지가 다시 읽히지 않는다
+window.addEventListener("hashchange", function () { location.reload(); });
+(function () {
+  var ko = (navigator.language || "").toLowerCase().indexOf("ko") === 0;
+  var T = ko ? {
+    openApp: "My Calendar 앱에 추가", google: "Google 캘린더에 추가", ics: "다른 캘린더 앱에 추가 (.ics)",
+    invalid: "열 수 없는 일정 링크예요", about: "My Calendar 앱 알아보기", allDay: "종일"
+  } : {
+    openApp: "Add in My Calendar app", google: "Add to Google Calendar", ics: "Add to another calendar app (.ics)",
+    invalid: "Can't open this event link", about: "About the My Calendar app", allDay: "All day"
+  };
+  document.documentElement.lang = ko ? "ko" : "en";
+  document.getElementById("about").textContent = T.about;
+
+  var raw = location.hash.replace(/^#/, "");
+  var p = new URLSearchParams(raw);
+  var title = (p.get("t") || "").trim().slice(0, 200);
+  var s = p.get("s") || "", e = p.get("e") || "";
+  var allDay = /^\d{8}$/.test(s) && /^\d{8}$/.test(e);
+  var timed = /^\d{8}T\d{6}Z$/.test(s) && /^\d{8}T\d{6}Z$/.test(e);
+  if (p.get("v") !== "1" || !title || !(allDay || timed)) {
+    document.getElementById("invalid-title").textContent = T.invalid;
+    document.getElementById("invalid").hidden = false;
+    return;
+  }
+  var loc = (p.get("l") || "").trim().slice(0, 200);
+  var desc = (p.get("d") || "").trim().slice(0, 1000);
+  var zone = p.get("z") || "";
+
+  // yyyyMMdd(THHmmssZ) → Date(UTC)
+  function parse(v) {
+    return new Date(Date.UTC(+v.slice(0, 4), +v.slice(4, 6) - 1, +v.slice(6, 8),
+      v.length > 8 ? +v.slice(9, 11) : 0, v.length > 8 ? +v.slice(11, 13) : 0, v.length > 8 ? +v.slice(13, 15) : 0));
+  }
+  var start = parse(s), end = parse(e);
+  // 날짜도 페이지 글과 같은 언어로(브라우저 언어가 한국어·영어가 아니면 글은 영어라 날짜만 다른 언어가 되지 않게)
+  var lang = ko ? "ko-KR" : "en";
+  var dateOpt = { year: "numeric", month: "long", day: "numeric", weekday: "short" };
+  var timeText;
+  if (allDay) {
+    // 끝은 포함되지 않는 날
+    var last = new Date(end.getTime() - 86400000);
+    var f = new Intl.DateTimeFormat(lang, Object.assign({ timeZone: "UTC" }, dateOpt));
+    timeText = (last <= start ? f.format(start) : f.format(start) + " – " + f.format(last)) + " · " + T.allDay;
+  } else {
+    var ft = new Intl.DateTimeFormat(lang, Object.assign({ hour: "numeric", minute: "2-digit" }, dateOpt));
+    var sameDay = start.toDateString() === end.toDateString();
+    timeText = ft.format(start) + " – " + (sameDay ? new Intl.DateTimeFormat(lang, { hour: "numeric", minute: "2-digit" }).format(end) : ft.format(end));
+  }
+
+  document.getElementById("title").textContent = title;
+  document.title = title + " · My Calendar";
+  document.getElementById("time").textContent = timeText;
+  document.getElementById("location").textContent = loc;
+  document.getElementById("description").textContent = desc;
+  document.getElementById("event").hidden = false;
+
+  // Android: 앱 열기(앱이 없으면 Chrome이 Play 스토어로 보낸다). 웹 페이지가 앱 링크로 열렸다는 것은 App Links가 아직 확인 전이거나 앱이 없다는 뜻
+  if (/Android/i.test(navigator.userAgent)) {
+    var openApp = document.getElementById("open-app");
+    openApp.textContent = T.openApp;
+    // 받은 글자를 그대로 붙이지 않고 다시 인코딩한다(# 등이 섞인 링크로 intent 뒷부분을 바꾸지 못하게)
+    openApp.href = "intent://add?" + p.toString() + "#Intent;scheme=mycalendar;package=com.parkho.mycalendar;end";
+    openApp.hidden = false;
+  }
+
+  // Google 캘린더 일정 추가 화면
+  var dates = s + "/" + e;
+  var g = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(title) +
+    "&dates=" + dates + (loc ? "&location=" + encodeURIComponent(loc) : "") + (desc ? "&details=" + encodeURIComponent(desc) : "") +
+    (zone && !allDay ? "&ctz=" + encodeURIComponent(zone) : "");
+  var google = document.getElementById("google");
+  google.textContent = T.google;
+  google.href = g;
+
+  // .ics 파일(iPhone·삼성 캘린더 등)
+  function icsText(v) { return v.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
+  var ics = document.getElementById("ics");
+  ics.textContent = T.ics;
+  ics.addEventListener("click", function () {
+    var stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//parkho79//My Calendar//EN", "BEGIN:VEVENT",
+      "UID:" + stamp + "-" + Math.random().toString(36).slice(2) + "@parkho79.github.io", "DTSTAMP:" + stamp,
+      allDay ? "DTSTART;VALUE=DATE:" + s : "DTSTART:" + s, allDay ? "DTEND;VALUE=DATE:" + e : "DTEND:" + e,
+      "SUMMARY:" + icsText(title)];
+    if (loc) lines.push("LOCATION:" + icsText(loc));
+    if (desc) lines.push("DESCRIPTION:" + icsText(desc));
+    lines.push("END:VEVENT", "END:VCALENDAR");
+    var blob = new Blob([lines.join("\r\n") + "\r\n"], { type: "text/calendar" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "event.ics";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+})();
+</script>
+</body>
+</html>

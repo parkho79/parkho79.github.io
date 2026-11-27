@@ -1,0 +1,22 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.parkho.mycalendar",
+      "sha256_cert_fingerprints": [
+        "36:64:81:09:D1:0B:E0:BA:C3:57:4E:83:F2:E1:06:43:70:B1:70:CF:00:E3:B4:D8:F1:96:84:E0:00:45:72:17"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.parkho.mycalendar.dev",
+      "sha256_cert_fingerprints": [
+        "B9:3F:7A:C9:6E:8B:16:DA:36:8D:25:87:C1:A5:BA:21:9F:D4:43:07:DC:46:F1:F5:99:EC:DE:40:58:08:5E:73"
+      ]
+    }
+  }
+]
