@@ -51,6 +51,7 @@ parkho79 앱들의 웹 페이지 (GitHub Pages: https://parkho79.github.io/)
 - My Calendar 일정 "공유" 글에 붙는 `https://parkho79.github.io/mycalendar/e/#v=1&t=…&s=…&e=…`. 일정 내용은 `#` 뒤라 서버로 오지 않는다.
   형식은 앱 `SharedEventLink.kt`와 같다 — 키·시각 형식을 바꾸면 둘 다 고친다. 배포된 앱이 이 주소를 쓰므로 `mycalendar/e/` 경로를 바꾸지 않는다.
 - 앱이 깔린 Android는 App Links로 앱의 확인 창이 바로 열린다(`.well-known/assetlinks.json`, Jekyll이 점 폴더를 빼지 않게 `_config.yml`의 `include`).
-  지문: 정식 앱은 Play 앱 서명 키 + 업로드 키, `.dev`는 디버그 키. 서명 키를 바꾸면 이 파일도 고친다.
+  지문: 정식 앱은 업로드 키 + Play 앱 서명 키 전부(2026-10 키 업그레이드로 기존 사용자는 이전 키 `14:40:…`, 새 설치·업데이트는 현재 키 `3E:33:…`와 양자 내성 키 `F0:6D:…` —
+  Play Console > 앱 서명 > "모든 인증서 지문 복사"), `.dev`는 디버그 키. 서명 키를 바꾸면 이 파일도 고친다.
 - 페이지가 열리면(앱 없음·iPhone·PC) 일정 내용과 "앱에서 추가"(Android, `mycalendar://add?…` intent — 앱이 없으면 Play 스토어), Google 캘린더 추가, .ics 받기를 보여 준다.
 
