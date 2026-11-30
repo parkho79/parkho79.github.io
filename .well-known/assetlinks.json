@@ -21,5 +21,25 @@
         "B9:3F:7A:C9:6E:8B:16:DA:36:8D:25:87:C1:A5:BA:21:9F:D4:43:07:DC:46:F1:F5:99:EC:DE:40:58:08:5E:73"
       ]
     }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.parkho.calendar",
+      "sha256_cert_fingerprints": [
+        "0C:21:C5:70:E4:E0:CB:F3:EB:4C:17:B8:56:AB:80:B7:DF:E1:38:4C:77:DC:7D:68:A3:E8:8D:59:13:EC:1C:B1"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.parkho.calendar.dev",
+      "sha256_cert_fingerprints": [
+        "60:9A:AE:3A:9C:A7:3B:CD:9A:28:2D:5C:DB:8F:50:A0:65:A0:20:B7:B6:BB:8B:6D:C3:19:13:88:FE:32:3E:59"
+      ]
+    }
   }
 ]
