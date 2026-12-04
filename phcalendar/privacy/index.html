@@ -29,7 +29,7 @@
 <body>
 
 <h1>간편 음력 달력 개인정보처리방침 (Privacy Policy)</h1>
-<p class="updated">Last updated / 최종 수정일: 2026-11-25</p>
+<p class="updated">Last updated / 최종 수정일: 2026-12-04</p>
 
 <div class="lang-section">
 <h2>1. 개요</h2>
@@ -73,9 +73,15 @@
 
 <h2>3. 개인정보의 저장 및 전송</h2>
 <p>
-앱에서 작성한 메모와 설정은 모두 <strong>사용자 기기 내부(앱 전용 저장 공간)</strong>에만 저장됩니다.
+앱에서 작성한 메모와 설정은 <strong>사용자 기기 내부(앱 전용 저장 공간)</strong>에 저장됩니다.
 백업 파일은 사용자가 직접 고른 위치에만 저장되며, 앱이 다른 곳으로 보내지 않습니다.
 앱은 자체 서버를 운영하지 않으며, 사용자의 메모나 개인정보를 외부 서버로 전송하거나 제3자와 공유하지 않습니다.
+</p>
+<p>
+<strong>Google 백업(Android 자동 백업):</strong> 버전 2.0.6 부터, 기기의 Google 백업이 켜져 있으면 Android 시스템이 앱의 메모 데이터베이스를
+사용자 본인의 Google 계정 백업 공간에 저장하고, 새 기기에 앱을 설치할 때 복원합니다. 이 백업은 Android 와 Google 이 처리하며
+개발자는 백업 내용을 볼 수 없습니다. 앱 설정과 앱 안에서 만든 백업 파일은 이 백업에 넣지 않습니다.
+기기 설정의 Google 백업에서 끄거나 켤 수 있습니다.
 </p>
 <p>
 앱은 별도의 회원가입/로그인 기능을 제공하지 않습니다. 다만 아래 4항(크래시 리포팅)과 5항(광고)에 적힌 정보는 해당 서비스 제공자에게 전송됩니다.
@@ -134,6 +140,7 @@
 <p>
 앱을 삭제하거나 기기 설정에서 앱 데이터를 삭제하면 기기에 저장된 메모와 설정이 모두 삭제됩니다.
 사용자가 만든 백업 파일은 사용자가 고른 위치에 남아 있으므로 직접 삭제할 수 있습니다.
+Google 백업에 저장된 데이터는 Google 계정의 백업 관리(Google 드라이브 > 백업)에서 삭제할 수 있습니다.
 </p>
 
 <h2>8. 아동의 개인정보</h2>
@@ -170,16 +177,22 @@ This policy explains what information the app handles and how.
 <tr><td><code>RECEIVE_BOOT_COMPLETED</code></td><td>To re-register pending reminders and widgets after your device restarts.</td></tr>
 <tr><td><code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></td><td>To ask, only with your consent, to be excluded from battery optimization so reminders are not delayed or missed.</td></tr>
 <tr><td><code>READ_EXTERNAL_STORAGE</code> / <code>WRITE_EXTERNAL_STORAGE</code></td><td>To save and read backup files at the location you choose when you use backup/restore (older Android versions).</td></tr>
-<tr><td><code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code></td><td>To send crash reports (see Crash Reporting) and show ads (see Advertising). Your notes are never transmitted.</td></tr>
+<tr><td><code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code></td><td>To send crash reports (see Crash Reporting) and show ads (see Advertising). The app itself never transmits your notes.</td></tr>
 <tr><td><code>com.google.android.gms.permission.AD_ID</code></td><td>To access the device's advertising ID for showing ads (see Advertising).</td></tr>
 </table>
 
 <h2>Data Storage</h2>
 <p>
-All notes and settings are stored locally on your device in the app's private storage. Backup files are saved only to the
+Your notes and settings are stored on your device in the app's private storage. Backup files are saved only to the
 location you choose and are not sent anywhere by the app. The app does not operate its own backend server and does not
 transmit or share your notes or personal information with any third party, except the information described under Crash
 Reporting and Advertising below, which is sent to those service providers. The app has no login/account system.
+</p>
+<p>
+<strong>Google backup (Android Auto Backup):</strong> Starting with version 2.0.6, if Google backup is turned on for your device, Android saves the app's
+note database to the backup storage of your own Google account and restores it when you install the app on a new device.
+This backup is handled by Android and Google; the developer cannot see its contents. App settings and backup files made in
+the app are not included. You can turn it on or off in your device's Google backup settings.
 </p>
 
 <h2>Crash Reporting (Diagnostic Data)</h2>
@@ -236,6 +249,7 @@ for details on how the ad providers handle this data.
 <p>
 Uninstalling the app or clearing its data in your device settings deletes all notes and settings stored on the device.
 Backup files you created remain at the location you chose, and you can delete them yourself.
+Data saved by Google backup can be deleted from your Google account's backup management (Google Drive > Backups).
 </p>
 
 <h2>Children's Privacy</h2>
