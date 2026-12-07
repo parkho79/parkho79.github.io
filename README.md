@@ -7,7 +7,7 @@ parkho79 앱들의 웹 페이지 (GitHub Pages: https://parkho79.github.io/)
 - 홈 `/`(한국어)·`/en/`(영어), 앱 소개 `/<앱>/`·`/<앱>/en/` (phcalendar, phdday, mycalendar)
 - `python tools/build_site.py` 로 만든다. HTML 을 직접 고치지 말고 스크립트의 `APPS`·`TEXT` 를 고쳐 다시 만든다.
   - 그림(아이콘 `assets/<앱>.png`, 스크린샷 `<앱>/img/<언어>-<번호>.jpg`)은 스토어 등록정보 원본에서 줄여 복사한다.
-    원본이 없는 PC 에서는 `--pages-only` 로 페이지만 만든다. 원본 위치는 `PH_DEV` 환경 변수(기본 `E:/PH_dev`).
+    원본이 없는 PC 에서는 `--pages-only` 로 페이지만 만든다. 원본 위치는 `PH_DEV` 환경 변수(기본 `E:/Dev`).
   - 스토어 문구·스크린샷을 바꾸면 여기도 다시 만든다.
   - 그림 주소 뒤에 파일 내용으로 만든 버전(`?v=…`)이 붙는다. 그림이 바뀌면 주소가 달라져 브라우저가 예전 그림을 다시 쓰지 않는다.
   - 원스토어 주소는 `APPS` 의 `onestore` 에 넣으면 버튼이 생긴다 (비어 있으면 Google Play 버튼만).

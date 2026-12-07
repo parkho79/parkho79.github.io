@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 # 스토어 그림 원본이 있는 폴더 (Windows 기준, 다른 PC 는 PH_DEV 환경 변수로)
-PH_DEV = Path(os.environ.get("PH_DEV", "E:/PH_dev"))
+PH_DEV = Path(os.environ.get("PH_DEV", "E:/Dev"))
 # 문의 이메일 (판매자 선언으로 이미 공개된 주소만 쓴다)
 EMAIL = "parkho79@gmail.com"
 # 스크린샷을 줄일 크기 (스토어 원본 1080x1920 의 절반)
@@ -27,10 +27,10 @@ APPS = [
         "play": "com.parkho.calendar",
         # 원스토어 주소 (비어 있으면 버튼을 그리지 않는다)
         "onestore": "https://m.onestore.co.kr/v2/ko-kr/app/0000773058",
-        "icon": "Android/releases/PhCalendar/2.0.5.1-vc225/store/onestore/icon-512.png",
+        "icon": "android/productivity-apps/apps/lunarcalendar/src/main/ic_launcher-playstore.png",
         "shots": {
-            "ko": ("Android/releases/PhCalendar/2.0.5.1-vc225/store/playstore/ko-KR/ko-kr-shot{}.png", [1, 2, 4, 6, 7]),
-            "en": ("Android/releases/PhCalendar/2.0.5.1-vc225/store/playstore/en-US/en-us-shot{}.png", [1, 2, 4, 6, 7]),
+            "ko": ("release/builds/PhCalendar/2.0.6-vc229/store/playstore/ko-KR/ko-kr-shot{}.png", [1, 2, 4, 6, 7]),
+            "en": ("release/builds/PhCalendar/2.0.6-vc229/store/playstore/en-US/en-us-shot{}.png", [1, 2, 4, 6, 7]),
         },
         "ko": {
             "name": "간편 음력 달력",
@@ -67,10 +67,10 @@ APPS = [
         "slug": "phdday",
         "play": "com.parkho.dday",
         "onestore": "",
-        "icon": "Android/parkho-android-dday/apps/phdday/src/main/ic_launcher-playstore.png",
+        "icon": "android/productivity-apps/apps/dday/src/main/ic_launcher-playstore.png",
         "shots": {
-            "ko": ("Android/parkho-android-dday/apps/phdday/store-listing/ko-KR/ko-kr-shot{}.png", [1, 2, 3, 4, 6]),
-            "en": ("Android/parkho-android-dday/apps/phdday/store-listing/en-US/en-us-shot{}.png", [1, 2, 3, 4, 6]),
+            "ko": ("android/productivity-apps/apps/dday/store-listing/ko-KR/ko-kr-shot{}.png", [1, 2, 3, 4, 6]),
+            "en": ("android/productivity-apps/apps/dday/store-listing/en-US/en-us-shot{}.png", [1, 2, 3, 4, 6]),
         },
         "ko": {
             "name": "D-Day 디데이 위젯",
@@ -107,10 +107,10 @@ APPS = [
         "slug": "mycalendar",
         "play": "com.parkho.mycalendar",
         "onestore": "",
-        "icon": "Github/MyCalendar/store-listing/icon-512.png",
+        "icon": "android/productivity-apps/apps/mycalendar/store-listing/icon-512.png",
         "shots": {
-            "ko": ("Github/MyCalendar/store-listing/ko-KR/ko-kr-shot{}.png", [1, 3, 4, 5, 7]),
-            "en": ("Github/MyCalendar/store-listing/en-US/en-us-shot{}.png", [1, 3, 4, 5, 7]),
+            "ko": ("android/productivity-apps/apps/mycalendar/store-listing/ko-KR/ko-kr-shot{}.png", [1, 3, 4, 5, 7]),
+            "en": ("android/productivity-apps/apps/mycalendar/store-listing/en-US/en-us-shot{}.png", [1, 3, 4, 5, 7]),
         },
         "ko": {
             "name": "My Calendar",
